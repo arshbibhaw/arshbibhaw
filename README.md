@@ -120,6 +120,10 @@ Managed production content using HTML and LaTeX across CMS platforms. Reduced fo
 ## Open Source
 
 <!-- START_OPEN_SOURCE -->
+### [Gopal2006](https://github.com/Gopal2006)
+- **[`ResolveAI`](https://github.com/Gopal2006/ResolveAI)**
+  - [**#1**](https://github.com/Gopal2006/ResolveAI/pull/1) — Initialized Backend with Complete Scaffold and MVP Features
+
 ### [techoprohit](https://github.com/techoprohit)
 - **[`Verity`](https://github.com/techoprohit/Verity)**
   - [**#4**](https://github.com/techoprohit/Verity/pull/4) — Implement Backend Endpoints for T1 Core Specifications
