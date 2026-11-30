@@ -80,7 +80,7 @@ Contact     cse.arsh@gmail.com
 |:---:|:---:|:---:|
 | Portfolio Page Views | 5,750+ | Peak Page Views (in 30 days) |
 | Unique Visitors | 4,400+ | Peak Unique Visitors (in 30 days) |
-| LinkedIn Connections | 3,900+ | At Present |
+| LinkedIn Connections | 4,000+ | At Present |
 | Total Questions Solved | 260 | All platforms |
 | Contests Attended | 34 | LeetCode + CodeChef |
 | GitHub Repositories | 19 | Public |
