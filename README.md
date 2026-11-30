@@ -122,6 +122,7 @@ Managed production content using HTML and LaTeX across CMS platforms. Reduced fo
 <!-- START_OPEN_SOURCE -->
 ### [Gopal2006](https://github.com/Gopal2006)
 - **[`ResolveAI`](https://github.com/Gopal2006/ResolveAI)**
+  - [**#2**](https://github.com/Gopal2006/ResolveAI/pull/2) — Implemented Basic Backend Principles and Admin User Role
   - [**#1**](https://github.com/Gopal2006/ResolveAI/pull/1) — Initialized Backend with Complete Scaffold and MVP Features
 
 ### [techoprohit](https://github.com/techoprohit)
