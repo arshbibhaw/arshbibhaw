@@ -55,6 +55,71 @@ def get_vercel_views():
         print(f"Error fetching Vercel Analytics: {e}")
         return None
 
+def get_codolio_stats(username="arshbibhaw"):
+    url = f"https://api.codolio.com/profile?userKey={username}"
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+    try:
+        resp = requests.get(url, headers=headers, timeout=10)
+        if resp.status_code == 200:
+            data = resp.json()
+            profiles = data.get("data", {}).get("platformProfiles", {}).get("platformProfiles", [])
+            stats = {}
+            for p in profiles:
+                platform = p.get("platform", "").lower()
+                q_stats = p.get("totalQuestionStats") or {}
+                u_stats = p.get("userStats") or {}
+                c_stats = p.get("contestActivityStats") or {}
+                
+                stats[platform] = {
+                    "total": q_stats.get("totalQuestionCounts") or 0,
+                    "easy": q_stats.get("easyQuestionCounts") or 0,
+                    "medium": q_stats.get("mediumQuestionCounts") or 0,
+                    "hard": q_stats.get("hardQuestionCounts") or 0,
+                    "rating": u_stats.get("currentRating"),
+                    "stars": u_stats.get("stars"),
+                    "contests": len(c_stats.get("contestActivityList") or [])
+                }
+            return stats
+        else:
+            print(f"Codolio API returned status code {resp.status_code}")
+            return None
+    except Exception as e:
+        print(f"Error fetching Codolio data: {e}")
+        return None
+
+def generate_cp_dsa_table(codolio_stats):
+    if not codolio_stats:
+        return None, None, None
+        
+    cc = codolio_stats.get("codechef", {})
+    lc = codolio_stats.get("leetcode", {})
+    hr = codolio_stats.get("hackerrank", {})
+    
+    cc_solved = cc.get("total", 130)
+    cc_rating = cc.get("rating", 1415)
+    cc_stars = cc.get("stars", 2)
+    cc_contests = cc.get("contests", 29)
+    
+    lc_solved = lc.get("total", 74)
+    lc_easy = lc.get("easy", 60)
+    lc_med = lc.get("medium", 13)
+    lc_hard = lc.get("hard", 1)
+    lc_contests = lc.get("contests", 3)
+    
+    hr_solved = hr.get("total", 56)
+    
+    total_solved = cc_solved + lc_solved + hr_solved
+    total_contests = cc_contests + lc_contests
+    
+    table = "| Platform | Handle | Solved |\n"
+    table += "|:---:|:---:|:---:|\n"
+    table += f"| **CodeChef** | [arshbibhaw](https://www.codechef.com/users/arshbibhaw) | {cc_solved} |\n"
+    table += f"| **LeetCode** | [arshbibhaw](https://leetcode.com/arshbibhaw) | {lc_solved} |\n"
+    table += f"| **HackerRank** | [arshbibhaw](https://hackerrank.com/arshbibhaw) | {hr_solved} |\n"
+    table += f"| **Total** | — | **{total_solved}** |\n"
+    
+    return table, total_solved, total_contests
+
 def generate_projects_table(repos, username):
     # Filter out forks and keep active repos
     active_repos = [r for r in repos if not r.get("fork", False) and r.get("pushed_at")]
@@ -103,7 +168,7 @@ def generate_projects_table(repos, username):
         tech_stack_str = ", ".join(tech_stack) if tech_stack else "N/A"
         
         # Links
-        links = f"[GitHub]({url})"
+        links = f"[Repo]({url})"
         if homepage:
             links = f"[Live]({homepage}) · " + links
             
@@ -186,6 +251,9 @@ def update_readme():
     print("Fetching Open Source PRs...")
     prs_table = get_merged_prs(username)
     
+    print("Fetching Codolio Stats...")
+    codolio_stats = get_codolio_stats("arshbibhaw")
+    
     # Generate new content
     projects_table = generate_projects_table(repos, username)
     
@@ -203,6 +271,28 @@ def update_readme():
         prs_pattern = re.compile(r"<!-- START_OPEN_SOURCE -->.*?<!-- END_OPEN_SOURCE -->", re.DOTALL)
         new_prs_section = f"<!-- START_OPEN_SOURCE -->\n{prs_table}<!-- END_OPEN_SOURCE -->"
         readme = prs_pattern.sub(new_prs_section, readme)
+        
+    # Replace Competitive Programming & DSA from Codolio
+    if codolio_stats:
+        cp_dsa_table, total_solved, total_contests = generate_cp_dsa_table(codolio_stats)
+        if cp_dsa_table:
+            cp_dsa_pattern = re.compile(r"<!-- START_CP_DSA -->.*?<!-- END_CP_DSA -->", re.DOTALL)
+            new_cp_dsa_section = f"<!-- START_CP_DSA -->\n{cp_dsa_table}<!-- END_CP_DSA -->"
+            readme = cp_dsa_pattern.sub(new_cp_dsa_section, readme)
+            
+        if total_solved:
+            solved_row_pattern = re.compile(r"\| Total Questions Solved \| .*? \| All platforms \|")
+            readme = solved_row_pattern.sub(f"| Total Questions Solved | {total_solved} | All platforms |", readme)
+            
+        if total_contests:
+            contests_row_pattern = re.compile(r"\| Contests Attended \| .*? \| LeetCode \+ CodeChef \|")
+            readme = contests_row_pattern.sub(f"| Contests Attended | {total_contests} | LeetCode + CodeChef |", readme)
+            
+        cc_rating = codolio_stats.get("codechef", {}).get("rating")
+        cc_stars = codolio_stats.get("codechef", {}).get("stars")
+        if cc_rating and cc_stars:
+            cc_badge_pattern = re.compile(r"CodeChef_\d+★_·_Rating_\d+")
+            readme = cc_badge_pattern.sub(f"CodeChef_{cc_stars}★_·_Rating_{cc_rating}", readme)
     
     # Update GitHub Repositories count dynamically in the stats table
     repo_row_pattern = re.compile(r"\| GitHub Repositories \| .*? \| Public \|")
