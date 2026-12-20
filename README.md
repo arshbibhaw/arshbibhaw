@@ -83,7 +83,7 @@ Contact     cse.arsh@gmail.com
 | LinkedIn Connections | 4,000+ | At Present |
 | Total Questions Solved | 260 | All platforms |
 | Contests Attended | 34 | LeetCode + CodeChef |
-| GitHub Repositories | 19 | Public |
+| GitHub Repositories | 20 | Public |
 <!-- END_STATS -->
 
 </div>
