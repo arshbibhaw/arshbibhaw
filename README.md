@@ -13,7 +13,9 @@
 
 <br/>
 
-[![Portfolio](https://skillicons.dev/icons?i=htmx)](https://aakarsh-devhq.vercel.app)&nbsp;&nbsp;&nbsp;&nbsp;[![LinkedIn](https://skillicons.dev/icons?i=linkedin)](https://linkedin.com/in/aakarsh-bibhaw)&nbsp;&nbsp;&nbsp;&nbsp;[![Email](https://skillicons.dev/icons?i=gmail)](mailto:cse.arsh@gmail.com)
+[![Portfolio](https://skillicons.dev/icons?i=htmx)](https://aakarsh-devhq.vercel.app)&nbsp;&nbsp;&nbsp;&nbsp;
+[![LinkedIn](https://skillicons.dev/icons?i=linkedin)](https://linkedin.com/in/aakarsh-bibhaw)&nbsp;&nbsp;&nbsp;&nbsp;
+[![Email](https://skillicons.dev/icons?i=gmail)](mailto:cse.arsh@gmail.com)
 
 <br/>
 <br/>
@@ -26,7 +28,7 @@
 
 ## About Me
 
-I am a Computer Science undergraduate at **IIIT Kota** (Batch 2024-2028) and currently working as an **SDE Intern at OneShopAI**. My work spans full-stack development, AI product engineering, and browser-based tools. I enjoy building things end-to-end and care about clean code, practical architecture, and shipping on time.
+I am a Computer Science undergraduate at **IIIT Kota** (Batch 2024-2028) and previously worked as an **SDE Intern at OneShopAI**. My work spans full-stack development, AI product engineering, and browser-based tools. I enjoy building things end-to-end and care about clean code, practical architecture, and shipping on time.
 
 Beyond code, I actively lead teams in hackathons, run technical communities at college, and contribute to open source.
 
@@ -106,11 +108,11 @@ Contact     cse.arsh@gmail.com
 
 ## Experience
 
-**SDE Intern, OneShopAI** *(Oct 2026 - present)* <br>
-Developing and maintaining production software, writing clean and scalable code, and collaborating across teams to deliver features end-to-end.
+**SDE Intern, OneShopAI** *(Oct - Dec 2026)* <br>
+Developed and maintained production software, wrote clean and scalable code, and collaborated across teams to deliver features end-to-end.
 
-**HackerRank Campus Crew Ambassador** *(Aug 2026 - present)* <br>
-Representing HackerRank at IIIT Kota. Running coding events, managing campus onboarding, and driving student participation in technical challenges.
+**HackerRank Campus Crew Ambassador** *(Aug - Dec 2026)* <br>
+Represented HackerRank at IIIT Kota. Ran coding events, managed campus onboarding, and drove student participation in technical challenges.
 
 **Content Developer Intern, CollegeDunia** *(Jun - Aug 2025)* <br>
 Managed production content using HTML and LaTeX across CMS platforms. Reduced formatting inconsistencies and improved publishing workflow efficiency.
@@ -208,8 +210,8 @@ Managed production content using HTML and LaTeX across CMS platforms. Reduced fo
 
 ### 2026
 
-- **SDE Intern** at OneShopAI *(Oct - present)*
-- **HackerRank Campus Crew Ambassador** *(Aug - present)*
+- **SDE Intern** at OneShopAI *(Oct - Dec)*
+- **HackerRank Campus Crew Ambassador** *(Aug - Dec)*
 - **Milestone:** DevHQ crosses 5,650 page views and 4,350 unique visitors in 30 days
 - **Winner:** GeekOMania Quiz, GFG Campus Body, IIIT Kota *(all years, all branches)*
 - **Open Source:** Built DevHQ, merged into `emmabostian/developer-portfolios` & `Evavic44/portfolio-ideas`; contributed to `Quills-n-Stills-IIIT-KOTA`
