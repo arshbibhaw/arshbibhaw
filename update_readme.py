@@ -7,6 +7,9 @@ from datetime import datetime
 GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 VERCEL_TOKEN = os.getenv('VERCEL_TOKEN')
 VERCEL_PROJECT_ID = os.getenv('VERCEL_PROJECT_ID')
+APIFY_TOKEN = os.getenv('APIFY_TOKEN')
+APIFY_LINKEDIN_ACTOR = os.getenv('APIFY_LINKEDIN_ACTOR')
+LINKEDIN_PROFILE_URL = os.getenv('LINKEDIN_PROFILE_URL')
 
 headers_github = {
     "Authorization": f"Bearer {GITHUB_TOKEN}" if GITHUB_TOKEN else "",
@@ -53,6 +56,56 @@ def get_vercel_views():
         return None
     except Exception as e:
         print(f"Error fetching Vercel Analytics: {e}")
+        return None
+
+def get_linkedin_followers():
+    if not APIFY_TOKEN or not APIFY_LINKEDIN_ACTOR:
+        return None
+
+    # Apify API v2 expects "~" instead of "/" in "username/actor-name"
+    actor_id = APIFY_LINKEDIN_ACTOR.strip().replace("/", "~")
+    url = f"https://api.apify.com/v2/acts/{actor_id}/run-sync-get-dataset-items"
+    params = {"token": APIFY_TOKEN}
+    payload = {"profileUrls": [LINKEDIN_PROFILE_URL]}
+
+    try:
+        resp = requests.post(url, params=params, json=payload, timeout=90)
+        if resp.status_code not in (200, 201):
+            print(f"Apify API returned status code {resp.status_code}")
+            return None
+
+        items = resp.json()
+        if not isinstance(items, list) or not items:
+            print("Apify API returned no dataset items for LinkedIn profile.")
+            return None
+
+        item = items[0]
+        if not isinstance(item, dict):
+            return None
+
+        # Support common field names returned by cookie-free LinkedIn profile Actors
+        sources = [item]
+        for nested_key in ("data", "profile", "basic_info"):
+            nested = item.get(nested_key)
+            if isinstance(nested, dict):
+                sources.append(nested)
+
+        for source in sources:
+            for key in ("followersCount", "followerCount", "followers_count", "follower_count", "followers"):
+                value = source.get(key)
+                if isinstance(value, bool):
+                    continue
+                if isinstance(value, (int, float)) and value > 0:
+                    return int(value)
+                if isinstance(value, str):
+                    cleaned = value.replace(",", "").replace("+", "").strip()
+                    if cleaned.isdigit() and int(cleaned) > 0:
+                        return int(cleaned)
+
+        print("Could not find a valid follower count field in Apify response.")
+        return None
+    except Exception as e:
+        print(f"Error fetching LinkedIn followers via Apify: {e}")
         return None
 
 def get_codolio_stats(username="arshbibhaw"):
@@ -253,6 +306,9 @@ def update_readme():
     
     print("Fetching Codolio Stats...")
     codolio_stats = get_codolio_stats("arshbibhaw")
+
+    print("Fetching LinkedIn Followers...")
+    linkedin_followers = get_linkedin_followers()
     
     # Generate new content
     projects_table = generate_projects_table(repos, username)
@@ -304,6 +360,12 @@ def update_readme():
         # Format the number with commas (e.g., 5,750)
         formatted_views = f"{vercel_views:,}"
         readme = views_row_pattern.sub(f"| Portfolio Page Views | {formatted_views}+ | Page Views (Last 30 days) |", readme)
+
+    if linkedin_followers is not None:
+        # Keep the existing row label ("LinkedIn Connections") and format in plus-style (e.g., 4,120+)
+        linkedin_row_pattern = re.compile(r"\| LinkedIn Connections \| .*? \| At Present \|")
+        formatted_followers = f"{linkedin_followers:,}+"
+        readme = linkedin_row_pattern.sub(f"| LinkedIn Connections | {formatted_followers} | At Present |", readme)
     
     # Write back
     with open("README.md", "w", encoding="utf-8") as f:
