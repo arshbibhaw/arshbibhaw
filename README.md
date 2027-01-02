@@ -241,6 +241,10 @@ Open to internship opportunities in software engineering, AI, data, and founder'
 [aakarsh-devhq.vercel.app](https://aakarsh-devhq.vercel.app) · [linkedin.com/in/aakarsh-bibhaw](https://linkedin.com/in/aakarsh-bibhaw) · [cse.arsh@gmail.com](mailto:cse.arsh@gmail.com)
 
 <br/>
+
+<sub><em>These stats update automatically every night via Python and GitHub Actions, pulling fresh signals across GitHub, Vercel, Codolio, and LinkedIn so this page never goes stale.</em></sub>
+
+<br/>
 <br/>
 
 <img src="assets/Github_Footer.gif" alt="Footer" width="100%" />
